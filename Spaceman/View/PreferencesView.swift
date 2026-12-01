@@ -46,6 +46,7 @@ struct PreferencesView: View {
     @State private var showDisplaysHelp = false
     @State private var showSwitchingHelp = false
     @State private var showAutoShrinkHelp = false
+    @FocusState private var focusedSpaceKey: String?
 
     // MARK: - Main Body
     var body: some View {
@@ -749,6 +750,14 @@ struct PreferencesView: View {
     }
 
     // MARK: - Space Name List Editor
+    /// Move the cursor to the next (or, with `backwards`, the previous) space name field, wrapping around.
+    private func focusAdjacentSpaceName(from key: String, backwards: Bool) {
+        let keys = prefsVM.sortedSpaceNamesDict.map { $0.key }
+        guard let index = keys.firstIndex(of: key) else { return }
+        let step = backwards ? keys.count - 1 : 1
+        focusedSpaceKey = keys[(index + step) % keys.count]
+    }
+
     private var spaceNameListEditor: some View {
         VStack(alignment: .leading, spacing: 6) {
             if prefsVM.sortedSpaceNamesDict.isEmpty {
@@ -789,6 +798,11 @@ struct PreferencesView: View {
                         )
                         .frame(alignment: .trailing)
                         .textFieldStyle(.roundedBorder)
+                        .focused($focusedSpaceKey, equals: entry.key)
+                        .onSubmit {
+                            let isShiftDown = NSApp.currentEvent?.modifierFlags.contains(.shift) ?? false
+                            focusAdjacentSpaceName(from: entry.key, backwards: isShiftDown)
+                        }
 
                         // Color picker
                         ColorWellView(
