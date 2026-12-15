@@ -3,24 +3,24 @@
     <channel>
         <title>Spaceman</title>
         <item>
-            <title>v1.30.3: Improved navigation in Space Names editor</title>
+            <title>v1.30.4: Fix deadlock</title>
             <description>
                 <![CDATA[
-                    <p>v1.30.3</p>
+                    <p>v1.30.4</p>
                     <ul>
-                        <li>In Preferences -> Spaces, Enter and Shift-Enter can be used to jump between name fields</li>
+                        <li>Fix a rare hang where the space indicators disappeared from the menu bar and the app stopped responding. It could occur when space names were updated right after a display change or wake from sleep (#53)</li>
                     </ul>
                 ]]>
             </description>
-            <pubDate>Tue, 01 Dec 2026 23:56:44 +0100</pubDate>
+            <pubDate>Tue, 15 Dec 2026 12:32:00 +0100</pubDate>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <enclosure
-                url="https://github.com/ruittenb/Spaceman/releases/download/v1.30.3/Spaceman-1.30.3.dmg"
-                sparkle:version="1.30.3"
-                sparkle:shortVersionString="1.30.3"
+                url="https://github.com/ruittenb/Spaceman/releases/download/v1.30.4/Spaceman-1.30.4.dmg"
+                sparkle:version="1.30.4"
+                sparkle:shortVersionString="1.30.4"
                 type="application/octet-stream"
-                length="3666534"
-sparkle:edSignature="EBz1BfN8sx44SCYeF/G2Q1tvscnOgCRpaCgxYhOUIt5IH6ScY4TKk4H23V6SDh1ijNbsO2yllgbKf8R0jz1SBg=="
+                length="3666924"
+sparkle:edSignature="KbNEGIbBcuxzrmqO7Hv1hWJmZfmVlSvBoa58//MqVBwjW/xbUMBZT4l7uqqX0ej8C7rsxJ1L6ve6xeTEFea2BA=="
             />
         </item>
     </channel>
