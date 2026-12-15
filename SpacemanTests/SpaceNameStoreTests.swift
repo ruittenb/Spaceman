@@ -156,3 +156,29 @@ final class SpaceNameStoreTests: XCTestCase {
         XCTAssertEqual(loaded, [:], "Corrupted data should return empty dict, not crash")
     }
 }
+
+/// Regression test for issue #53. SpaceNameStore.save() writes UserDefaults.standard inside a barrier
+/// on a background thread, which posts UserDefaults.didChangeNotification on that thread. Meanwhile the
+/// main thread may be waiting for that barrier in loadAll(). If an observer makes the post wait for the
+/// main thread (addObserver with queue: .main), the two threads deadlock.
+final class DefaultsChangeDeadlockTests: XCTestCase {
+
+    func testDefaultsChangePostFromBackground_doesNotWaitForMainThread() {
+        // Registers the UserDefaults.didChangeNotification observer that caused the deadlock
+        let labels = MissionControlLabels()
+        let postFinished = DispatchSemaphore(value: 0)
+
+        DispatchQueue.global().async {
+            NotificationCenter.default.post(
+                name: UserDefaults.didChangeNotification, object: UserDefaults.standard)
+            postFinished.signal()
+        }
+
+        // Block the main thread, as loadAll() does while the barrier is running.
+        // The timeout turns a deadlock into a test failure instead of a hang.
+        let result = postFinished.wait(timeout: .now() + 2)
+        XCTAssertEqual(result, .success, "Posting from a background thread waited for the main thread")
+
+        withExtendedLifetime(labels) {}
+    }
+}

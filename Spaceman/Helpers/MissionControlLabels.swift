@@ -82,12 +82,17 @@ final class MissionControlLabels {
         }
 
         // Listen for preference changes (only .standard, not other suites)
+        // queue: nil + main.async, not queue: .main: with an operation queue the poster waits
+        // until the block has run on main. SpaceNameStore writes defaults inside a barrier on a
+        // background thread while main may be waiting for that barrier: deadlock (issue #53).
         NotificationCenter.default.addObserver(
             forName: UserDefaults.didChangeNotification,
             object: UserDefaults.standard,
-            queue: .main
+            queue: nil
         ) { [weak self] _ in
-            self?.handlePreferenceChange()
+            DispatchQueue.main.async {
+                self?.handlePreferenceChange()
+            }
         }
 
         // After sleep/wake or lock/unlock the cached AX elements and label windows can stop
