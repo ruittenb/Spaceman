@@ -34,6 +34,7 @@
 		E732CE962FAA021900B2C067 /* GestureSwitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E732CE952FAA021900B2C067 /* GestureSwitcher.swift */; };
 		E732CE982FAA157200B2C067 /* SwitchingMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E732CE972FAA157200B2C067 /* SwitchingMode.swift */; };
 		E732CE9A2FAB094800B2C067 /* GestureSwitcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E732CE992FAB094800B2C067 /* GestureSwitcherTests.swift */; };
+		E7A1B2C3D4E5F60718293A4C /* ShortcutSwitcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A1B2C3D4E5F60718293A4B /* ShortcutSwitcherTests.swift */; };
 		E732CE9C2FAB095E00B2C067 /* ChainingStrategyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E732CE9B2FAB095E00B2C067 /* ChainingStrategyTests.swift */; };
 		E732CEA02FAC000000B2C067 /* ChainingStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E732CE9F2FAC000000B2C067 /* ChainingStrategy.swift */; };
 		E73504B42CAD14BE007F62B5 /* IconWidth.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73504B32CAD14BE007F62B5 /* IconWidth.swift */; };
@@ -135,6 +136,7 @@
 		E732CE952FAA021900B2C067 /* GestureSwitcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureSwitcher.swift; sourceTree = "<group>"; };
 		E732CE972FAA157200B2C067 /* SwitchingMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchingMode.swift; sourceTree = "<group>"; };
 		E732CE992FAB094800B2C067 /* GestureSwitcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GestureSwitcherTests.swift; path = SpacemanTests/GestureSwitcherTests.swift; sourceTree = "<group>"; };
+		E7A1B2C3D4E5F60718293A4B /* ShortcutSwitcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShortcutSwitcherTests.swift; path = SpacemanTests/ShortcutSwitcherTests.swift; sourceTree = "<group>"; };
 		E732CE9B2FAB095E00B2C067 /* ChainingStrategyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChainingStrategyTests.swift; path = SpacemanTests/ChainingStrategyTests.swift; sourceTree = "<group>"; };
 		E732CE9F2FAC000000B2C067 /* ChainingStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChainingStrategy.swift; sourceTree = "<group>"; };
 		E73504B32CAD14BE007F62B5 /* IconWidth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconWidth.swift; sourceTree = "<group>"; };
@@ -225,6 +227,7 @@
 				B3C4D5E6F7A8B9C0D1E2F3A5 /* EnumBehaviorTests.swift */,
 				B3C4D5E6F7A8B9C0D1E2F3A4 /* EnumRawValueTests.swift */,
 				E732CE992FAB094800B2C067 /* GestureSwitcherTests.swift */,
+				E7A1B2C3D4E5F60718293A4B /* ShortcutSwitcherTests.swift */,
 				E7C1D2E3F4A5B6C7D8E9F0A2 /* PreferencesViewModelTests.swift */,
 				E7F1A2B3C4D5E6F7A8B9C0D2 /* HUDTests.swift */,
 				0F604F4F3D323E1E17C5AB87 /* SpaceFilterTests.swift */,
@@ -536,6 +539,7 @@
 				728F07126BDDFA3B2D3D7299 /* FullscreenNamingTests.swift in Sources */,
 				A71B6734A44924B4A5C34CA0 /* ColorTests.swift in Sources */,
 				E732CE9A2FAB094800B2C067 /* GestureSwitcherTests.swift in Sources */,
+				E7A1B2C3D4E5F60718293A4C /* ShortcutSwitcherTests.swift in Sources */,
 				0A988E67F965C0C2AE24E78D /* SpaceFilterTests.swift in Sources */,
 				cbb48a3378804a84b06bf8c2 /* DisplayOrderingTests.swift in Sources */,
 				E732CE942FA7A99E00B2C067 /* AutoShrinkTests.swift in Sources */,
@@ -807,7 +811,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1.30.5;
+				CURRENT_PROJECT_VERSION = 1.30.6;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Spaceman/Preview Content\"";
 				DEVELOPMENT_TEAM = B83F4KWQ2G;
@@ -824,7 +828,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.30.5;
+				MARKETING_VERSION = 1.30.6;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.ruittenb.Spaceman;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -844,7 +848,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1.30.5;
+				CURRENT_PROJECT_VERSION = 1.30.6;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Spaceman/Preview Content\"";
 				DEVELOPMENT_TEAM = B83F4KWQ2G;
@@ -861,7 +865,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.30.5;
+				MARKETING_VERSION = 1.30.6;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.ruittenb.Spaceman;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

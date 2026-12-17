@@ -1,3 +1,4 @@
+1.30.6: Factor out duplicated AppleScript; also asks Permissions at the right moment (based on contribution by Bingo Todd)
 1.30.5: Fix number of columns in HUD when nr. of cols in grid setting is too high (based on contribution by Bingo Todd)
 1.30.4: Fix deadlock between SpaceNameStore and main thread (issue 53)
 1.30.3: Use Enter and Shift-Enter to jump between name fields in Space Names Editor pane
