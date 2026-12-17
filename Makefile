@@ -105,7 +105,7 @@ all: image ## Make build, export and image
 .PHONY: tag
 tag: ## Tag the current HEAD with the version from the XCode project
 	git tag v$(VERSION)
-	git push --tags
+	git push origin v$(VERSION)
 
 .PHONY: release
 release: ## Open Github webpage for creating a release
