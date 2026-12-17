@@ -3,24 +3,27 @@
     <channel>
         <title>Spaceman</title>
         <item>
-            <title>v1.30.4: Fix deadlock</title>
+            <title>v1.30.6: Minor bugfixes</title>
             <description>
                 <![CDATA[
-                    <p>v1.30.4</p>
-                    <ul>
-                        <li>Fix a rare hang where the space indicators disappeared from the menu bar and the app stopped responding. It could occur when space names were updated right after a display change or wake from sleep (#53)</li>
-                    </ul>
+                    <dl>
+                        <dt>v1.30.5</dt>
+                        <dd>Fix for number of columns in HUD If the grid width was set to more columns than there were spaces. (based on contribution by Bingo Todd)</dd>
+                        <dt>v1.30.6</dt>
+                        <dd>Route all shortcut AppleScripts through one helper.</dd>
+                        <dd>Arrow navigation and chaining show the same permission alert as direct shortcuts, instead of failing silently. (based on contribution by Bingo Todd) </dd>
+                    </dl>
                 ]]>
             </description>
-            <pubDate>Tue, 15 Dec 2026 12:32:00 +0100</pubDate>
+            <pubDate>Thu, 17 Dec 2026 22:56:39 +0100</pubDate>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <enclosure
-                url="https://github.com/ruittenb/Spaceman/releases/download/v1.30.4/Spaceman-1.30.4.dmg"
-                sparkle:version="1.30.4"
-                sparkle:shortVersionString="1.30.4"
+                url="https://github.com/ruittenb/Spaceman/releases/download/v1.30.6/Spaceman-1.30.6.dmg"
+                sparkle:version="1.30.6"
+                sparkle:shortVersionString="1.30.6"
                 type="application/octet-stream"
-                length="3666924"
-sparkle:edSignature="KbNEGIbBcuxzrmqO7Hv1hWJmZfmVlSvBoa58//MqVBwjW/xbUMBZT4l7uqqX0ej8C7rsxJ1L6ve6xeTEFea2BA=="
+                length="3664685"
+sparkle:edSignature="nph2E3pWmzixUbL2TCCa5/hq9oHMArhTUudE2RC2PTbYK3V88nqGhfVKpYLPNh3Vd1+ATH/3PtD5lXfFu1TqBw=="
             />
         </item>
     </channel>
