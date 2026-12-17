@@ -53,9 +53,13 @@ class ShortcutSwitcher {
             return onError()
         }
         let modifiers = shortcutHelper.getModifiers(spaceNumber: switchIndex)
-        let appleScript = makeAppleScript(keyCode: keyCode, modifiers: modifiers)
-        var error: NSDictionary?
+        let appleScript = Self.makeAppleScript(keyCode: keyCode, modifiers: modifiers)
+        executeAppleScript(appleScript)
+    }
+
+    private func executeAppleScript(_ appleScript: String) {
         DispatchQueue.global(qos: .background).async {
+            var error: NSDictionary?
             if let scriptObject = NSAppleScript(source: appleScript) {
                 scriptObject.executeAndReturnError(&error)
                 if error != nil {
@@ -209,17 +213,10 @@ class ShortcutSwitcher {
     }
 
     private func sendKeyCode(_ keyCode: Int, modifiers: String) {
-        let appleScript = "tell application \"System Events\" "
-            + "to key code \(keyCode) using {\(modifiers)}"
-        DispatchQueue.global(qos: .background).async {
-            if let scriptObject = NSAppleScript(source: appleScript) {
-                var error: NSDictionary?
-                scriptObject.executeAndReturnError(&error)
-            }
-        }
+        executeAppleScript(Self.makeAppleScript(keyCode: keyCode, modifiers: modifiers))
     }
 
-    private func makeAppleScript(keyCode: Int, modifiers: String) -> String {
+    static func makeAppleScript(keyCode: Int, modifiers: String) -> String {
         if modifiers.isEmpty {
             return "tell application \"System Events\" to key code \(keyCode)"
         }
