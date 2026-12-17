@@ -197,4 +197,41 @@ final class HUDTests: XCTestCase {
         XCTAssertEqual(groups.count, 1)
         XCTAssertEqual(groups[0].count, 1)
     }
+
+    // MARK: - columnCount
+
+    private func makeGroups(_ counts: [Int]) -> [[Space]] {
+        counts.enumerated().map { displayIndex, count in
+            (0..<count).map { spaceIndex in
+                makeSpace(id: "s\(displayIndex)-\(spaceIndex)", displayID: "d\(displayIndex)")
+            }
+        }
+    }
+
+    func testColumnCount_fewerSpacesThanColumns_capsAtSpaces() {
+        // 1 space with 3 columns configured → 1 column, no empty cells
+        let result = HUDPanel.columnCount(gridColumns: 3, spacesByDisplay: makeGroups([1]))
+        XCTAssertEqual(result, 1)
+    }
+
+    func testColumnCount_moreSpacesThanColumns_usesSetting() {
+        let result = HUDPanel.columnCount(gridColumns: 3, spacesByDisplay: makeGroups([12]))
+        XCTAssertEqual(result, 3)
+    }
+
+    func testColumnCount_twoDisplays_largestDisplayDecides() {
+        // 3 + 5 spaces with 10 columns → 5 (largest display), not 8 (total)
+        let result = HUDPanel.columnCount(gridColumns: 10, spacesByDisplay: makeGroups([3, 5]))
+        XCTAssertEqual(result, 5)
+    }
+
+    func testColumnCount_noSpaces_returnsOne() {
+        let result = HUDPanel.columnCount(gridColumns: 3, spacesByDisplay: [])
+        XCTAssertEqual(result, 1)
+    }
+
+    func testColumnCount_zeroSetting_returnsOne() {
+        let result = HUDPanel.columnCount(gridColumns: 0, spacesByDisplay: makeGroups([4]))
+        XCTAssertEqual(result, 1)
+    }
 }
