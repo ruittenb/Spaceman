@@ -125,6 +125,15 @@ class HUDPanel {
         return groups
     }
 
+    /// Columns actually needed: never more than the largest number of spaces
+    /// on one display, so a single desktop produces one compact cell instead
+    /// of a three-slot grid with two empty columns.
+    static func columnCount(gridColumns: Int, spacesByDisplay: [[Space]]) -> Int {
+        let configured = max(1, gridColumns)
+        let needed = max(1, spacesByDisplay.map(\.count).max() ?? 1)
+        return min(configured, needed)
+    }
+
     /// Find the NSScreen corresponding to a display UUID string from CGSCopyManagedDisplaySpaces.
     static func screen(forDisplayID displayID: String) -> NSScreen? {
         let uuid = CFUUIDCreateFromString(kCFAllocatorDefault, displayID as CFString)
@@ -159,7 +168,7 @@ struct HUDView: View {
     private static let padding: CGFloat = 12
 
     private var columnCount: Int {
-        max(1, gridColumns)
+        HUDPanel.columnCount(gridColumns: gridColumns, spacesByDisplay: spacesByDisplay)
     }
 
     private var gridWidth: CGFloat {
@@ -175,7 +184,7 @@ struct HUDView: View {
                 }
                 let cols = Array(
                     repeating: GridItem(.flexible(), spacing: Self.cellSpacing),
-                    count: max(1, gridColumns))
+                    count: columnCount)
                 LazyVGrid(columns: cols, spacing: Self.cellSpacing) {
                     ForEach(Array(group.enumerated()), id: \.element.spaceID) { _, space in
                         SpaceCellView(
