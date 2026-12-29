@@ -68,15 +68,17 @@ class ShortcutSwitcher {
                     guard let errorBriefMessage = error?[NSAppleScript.errorBriefMessage] as? String
                     else { return }
                     let permissionType: String
+                    let settingsAnchor: String
                     switch abs(errorNumber) {
                     case 1002:
-                        permissionType = ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 27
-                            ? String(localized: "Device Control and Data Access")
-                            : String(localized: "Accessibility")
+                        permissionType = Self.accessibilityPermissionName
+                        settingsAnchor = "Privacy_Accessibility"
                     case 1743:
                         permissionType = String(localized: "Automation")
+                        settingsAnchor = "Privacy_Automation"
                     default:
                         permissionType = String(localized: "Automation")
+                        settingsAnchor = "Privacy_Automation"
                     }
                     let msg = String(localized: """
                         Error: \(errorBriefMessage)
@@ -86,9 +88,22 @@ class ShortcutSwitcher {
                         """)
                     self.alert(
                         msg: msg,
-                        permissionTypeName: permissionType)
+                        settingsAnchor: settingsAnchor)
                 }
             }
+        }
+    }
+
+    /// The name System Settings uses for the permission to send keystrokes.
+    private static var accessibilityPermissionName: String {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        switch (version.majorVersion, version.minorVersion) {
+        case (...26, _):
+            return String(localized: "Accessibility")
+        case (27, ...2):
+            return String(localized: "Device Control and Data Access")
+        default:
+            return String(localized: "System & App Protection Override")
         }
     }
 
@@ -224,22 +239,21 @@ class ShortcutSwitcher {
             + "to key code \(keyCode) using {\(modifiers)}"
     }
 
-    private func alert(msg: String, permissionTypeName: String) {
+    /// - Parameter settingsAnchor: Fixed identifier of the Privacy & Security pane, never a localized name.
+    private func alert(msg: String, settingsAnchor: String) {
         DispatchQueue.main.async {
             let alert = NSAlert()
             alert.messageText = "Spaceman"
             alert.informativeText = "\(msg)"
             alert.addButton(withTitle: String(localized: "Dismiss"))
-            if permissionTypeName != "" {
-                alert.addButton(withTitle: String(localized: "System Settings…"))
-            }
+            alert.addButton(withTitle: String(localized: "System Settings…"))
             let response = alert.runModal()
             if response == .alertSecondButtonReturn {
                 let task = Process()
                 task.launchPath = "/usr/bin/open"
                 let url = "x-apple.systempreferences:"
                     + "com.apple.preference.security?"
-                    + "Privacy_\(permissionTypeName)"
+                    + settingsAnchor
                 task.arguments = [url]
                 try? task.run()
             }
