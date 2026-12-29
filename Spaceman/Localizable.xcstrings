@@ -5423,6 +5423,46 @@
         }
       }
     },
+    "System & App Protection Override" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umgehen von Schutzfunktionen für System und Apps"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulación de las protecciones del sistema y las apps"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anular protección del sistema y de las apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorer les protections du système et des apps"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opheffing systeem- en appbeveiliging"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обход защиты системы и приложений"
+          }
+        }
+      }
+    },
     "System Settings…" : {
       "localizations" : {
         "de" : {

@@ -204,7 +204,8 @@ For space switching to work, you need to configure two things:
 **1. Accessibility and Automation Permissions**
 - Go to **System Settings → Privacy & Security**
   - In macOS &lt;= 26, click **Accessibility**
-  - In macOS >= 27, click **Device Control and Data Access**
+  - In macOS 27.0 to 27.2, click **Device Control and Data Access**
+  - In macOS >= 27.3, click **System & App Protection Override**
 - Add Spaceman to the list of allowed applications.†
 - Enable the checkbox next to Spaceman
 
