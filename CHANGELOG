@@ -1,3 +1,4 @@
+1.30.7: Updated permission name for macOS 27.3+; fix System Settings button in permission alert (issue 56)
 1.30.6: Factor out duplicated AppleScript; also asks Permissions at the right moment (based on contribution by Bingo Todd)
 1.30.5: Fix number of columns in HUD when nr. of cols in grid setting is too high (based on contribution by Bingo Todd)
 1.30.4: Fix deadlock between SpaceNameStore and main thread (issue 53)
